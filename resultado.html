@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O seu diagnóstico · IMO-FEIRA</title>
+<title>O seu diagnóstico · Vitor Rodrigues</title>
 <meta name="robots" content="noindex, nofollow">
 
 <!-- ========================================================
@@ -13,20 +13,19 @@
   CHAVE_UNICA   → chave única deste projeto
   NOME_ORIGEM   → nome da origem no webhook
   PREFIXO_PAIS  → 351
-  LOGO_URL      → URL do logótipo IMO-FEIRA (deixar vazio usa a marca em texto)
+  LOGO_URL      → logótipo Vitor Rodrigues (já incorporado em base64)
 ======================================================== -->
 <script>
   var PIXEL_ID            = 'AQUI';
   var WEBHOOK_URL         = 'AQUI';
-  var NOME_ORIGEM         = 'IMO-FEIRA: Diagnóstico de Venda';
+  var NOME_ORIGEM         = 'Vitor Rodrigues: Diagnóstico de Venda';
   var PREFIXO_PAIS        = '351';
-  var CHAVE_UNICA         = 'diag_imo_feira_venda';
+  var CHAVE_UNICA         = 'diag_vitor_rodrigues_venda';
   var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
   var PIXEL_ATIVO   = PIXEL_ID.indexOf('AQUI') === -1;
   var WEBHOOK_ATIVO = WEBHOOK_URL.indexOf('AQUI') === -1;
 
-  var MARCA     = 'IMO-FEIRA';
-  var LOGO_URL  = '';
+  var MARCA     = 'Vitor Rodrigues';
   var WHATSAPP  = '351963646693';
   var TELEFONE  = '+351963646693';
 
@@ -89,27 +88,21 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     background:var(--fundo);color:var(--texto);
-    font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;
+    font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;text-align:left;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{width:100%;max-width:660px;margin:0 auto;padding:0 20px}
 
   /* ---------- CABEÇALHO ---------- */
-  .topo{background:var(--principal);color:var(--destaque);padding:26px 0 30px;text-align:center}
-  .topo .logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
-  .topo .logo img{height:34px;width:auto;display:block}
-  .logo-quad{
-    width:34px;height:34px;border-radius:7px;background:var(--destaque);
-    color:var(--principal-escura);font-family:'Fraunces',Georgia,serif;font-weight:600;
-    font-size:.9rem;display:flex;align-items:center;justify-content:center;
-  }
-  .logo-marca{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.05rem;letter-spacing:.06em;color:var(--destaque)}
+  .topo{background:var(--principal);color:var(--destaque);padding:26px 0 30px}
+  .topo .logo{display:block;margin-bottom:20px}
+  .topo .logo img{height:40px;width:auto;display:block}
   .kicker{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;opacity:.95}
   .janela{
     font-family:'Fraunces',Georgia,serif;font-weight:600;
-    font-size:clamp(2rem,9vw,3rem);line-height:1.1;margin:10px 0 6px;
+    font-size:clamp(2rem,9vw,3rem);line-height:1.1;margin:8px 0 6px;
   }
-  .nota{font-size:1rem;font-weight:500;opacity:.97;max-width:420px;margin:0 auto}
+  .nota{font-size:1rem;font-weight:500;opacity:.97;max-width:460px}
   .aviso{font-size:.74rem;opacity:.9;margin-top:14px;line-height:1.45}
 
   /* ---------- SECÇÕES ---------- */
@@ -167,29 +160,29 @@
   .passo-txt{font-size:.87rem;margin-top:3px}
 
   /* CTA */
-  .cta{background:var(--principal);color:var(--destaque);padding:34px 0 38px;text-align:center;border:none}
+  .cta{background:var(--principal);color:var(--destaque);padding:34px 0 38px;border:none}
   .cta h2{color:var(--destaque);font-size:1.5rem}
-  .cta p{font-size:.95rem;opacity:.97;max-width:430px;margin:8px auto 20px}
+  .cta p{font-size:.95rem;opacity:.97;max-width:460px;margin:8px 0 20px}
   .btn-cta{
-    display:block;width:100%;max-width:360px;margin:0 auto 11px;text-decoration:none;
+    display:block;width:100%;max-width:360px;margin:0 0 11px;text-decoration:none;
     font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;border-radius:10px;
-    padding:15px 20px;transition:transform .15s,opacity .15s;
+    padding:15px 20px;text-align:center;transition:transform .15s,opacity .15s;
   }
   .btn-cta:hover{transform:translateY(-1px)}
   .btn-wa{background:var(--destaque);color:var(--principal-escura)}
   .btn-tel{background:transparent;color:var(--destaque);border:1.5px solid rgba(255,255,255,.8)}
-  .rodape{text-align:center;font-size:.75rem;color:var(--texto);opacity:.8;padding:22px 0 34px;line-height:1.5}
+  .rodape{font-size:.75rem;color:var(--texto);opacity:.8;padding:22px 0 34px;line-height:1.5}
   :focus-visible{outline:3px solid var(--titulo);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+  @media (max-width:400px){ .topo .logo img{height:34px} }
 </style>
 </head>
 <body>
 
 <header class="topo">
   <div class="wrap">
-    <div class="logo" id="logoTopo">
-      <div class="logo-quad" aria-hidden="true">IF</div>
-      <span class="logo-marca">IMO-FEIRA</span>
+    <div class="logo">
+      <img src="data:image/png;base64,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" alt="Vitor Rodrigues, Consultor Imobiliário">
     </div>
     <p class="kicker" id="kicker">O seu diagnóstico</p>
     <p class="janela" id="janela">6 a 10 semanas</p>
@@ -251,14 +244,16 @@
 
   <section class="cta">
     <div class="wrap">
-      <h2>Quer que tratemos disto consigo?</h2>
-      <p id="ctaTexto">A equipa IMO-FEIRA analisa o seu diagnóstico, resolve os pontos em falta e acompanha a venda do princípio ao fim.</p>
+      <h2>Quer que trate disto consigo?</h2>
+      <p>O Vitor Rodrigues analisa o seu diagnóstico, ajuda a resolver os pontos em falta e acompanha a venda do princípio ao fim.</p>
       <a class="btn-cta btn-wa" id="btnWa" href="#" target="_blank" rel="noopener">Falar por WhatsApp</a>
       <a class="btn-cta btn-tel" id="btnTel" href="#">Ligar agora</a>
     </div>
   </section>
 
-  <p class="rodape">IMO-FEIRA · Diagnóstico gratuito de prontidão de venda.<br>Resultado gerado a partir das respostas que nos deu.</p>
+  <div class="wrap">
+    <p class="rodape">Vitor Rodrigues · Consultor Imobiliário<br>Resultado gerado a partir das respostas que nos deu.</p>
+  </div>
 
 </main>
 
@@ -268,10 +263,6 @@
 
   var A = DADOS.A, D = DADOS.D;
   var primeiro = ((A.nome || '').trim().split(/\s+/)[0] || '');
-
-  if (LOGO_URL) {
-    document.getElementById('logoTopo').innerHTML = '<img src="' + LOGO_URL + '" alt="IMO-FEIRA">';
-  }
 
   /* ---------- cabeçalho ---------- */
   document.getElementById('kicker').textContent = 'O seu diagnóstico' + (primeiro ? ' · ' + primeiro : '');
@@ -377,10 +368,10 @@
   /* ---------- CTAs ---------- */
   var tipologia = (A.tipologia && A.tipo !== 'Terreno') ? (' ' + A.tipologia) : '';
   var local = (A.local || '').trim();
-  var msg = 'Olá! Acabei de fazer o diagnóstico de venda da IMO-FEIRA. '
+  var msg = 'Olá Vitor! Acabei de fazer o diagnóstico de venda no seu site. '
           + 'O resultado indica ' + D.tempo + ' para vender o meu ' + (A.tipo || 'imóvel').toLowerCase() + tipologia
           + (local ? ' em ' + local : '') + '. '
-          + 'Gostava de falar com a vossa equipa sobre os próximos passos.';
+          + 'Gostava de falar consigo sobre os próximos passos.';
   document.getElementById('btnWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
   document.getElementById('btnTel').href = 'tel:' + TELEFONE;
 })();

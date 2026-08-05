@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMO-FEIRA · Diagnóstico de Venda</title>
+<title>Vitor Rodrigues · Diagnóstico de Venda</title>
 <meta name="description" content="Diagnóstico gratuito de prontidão de venda. Em 3 minutos fica a saber o que falta ao seu imóvel e quanto tempo deve demorar a vender.">
 
 <!-- ========================================================
@@ -13,20 +13,19 @@
   CHAVE_UNICA   → chave única deste projeto
   NOME_ORIGEM   → nome da origem no webhook
   PREFIXO_PAIS  → 351
-  LOGO_URL      → URL do logótipo IMO-FEIRA (deixar vazio usa a marca em texto)
+  LOGO_URL      → logótipo Vitor Rodrigues (já incorporado em base64)
 ======================================================== -->
 <script>
   var PIXEL_ID            = 'AQUI';
   var WEBHOOK_URL         = 'AQUI';
-  var NOME_ORIGEM         = 'IMO-FEIRA: Diagnóstico de Venda';
+  var NOME_ORIGEM         = 'Vitor Rodrigues: Diagnóstico de Venda';
   var PREFIXO_PAIS        = '351';
-  var CHAVE_UNICA         = 'diag_imo_feira_venda';
+  var CHAVE_UNICA         = 'diag_vitor_rodrigues_venda';
   var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
   var PIXEL_ATIVO   = PIXEL_ID.indexOf('AQUI') === -1;
   var WEBHOOK_ATIVO = WEBHOOK_URL.indexOf('AQUI') === -1;
 
-  var MARCA     = 'IMO-FEIRA';
-  var LOGO_URL  = '';
+  var MARCA     = 'Vitor Rodrigues';
   var WHATSAPP  = '351963646693';
   var TELEFONE  = '+351963646693';
 
@@ -73,59 +72,54 @@
     background:var(--fundo);
     color:var(--texto);
     font-family:'Inter',system-ui,sans-serif;
-    font-weight:400;
-    font-size:16px;
-    line-height:1.6;
+    font-weight:400;font-size:16px;line-height:1.6;text-align:left;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{width:100%;max-width:660px;margin:0 auto;padding:0 20px}
 
-  /* ---------- HERO compacto ---------- */
-  .hero{padding:22px 0 26px;text-align:center;border-bottom:1px solid var(--borda)}
-  .logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
-  .logo img{height:34px;width:auto;display:block}
-  .logo-marca{
-    font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.05rem;
-    letter-spacing:.06em;color:var(--principal-escura);
+  /* ---------- HERO exclusiva ---------- */
+  .hero{
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:34px 0 40px;border-bottom:1px solid var(--borda);
   }
-  .logo-quad{
-    width:34px;height:34px;border-radius:7px;background:var(--principal);
-    color:var(--destaque);font-family:'Fraunces',Georgia,serif;font-weight:600;
-    font-size:.9rem;display:flex;align-items:center;justify-content:center;
-  }
+  .logo{display:block;margin-bottom:26px}
+  .logo img{height:44px;width:auto;display:block}
   .etiqueta{
     display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.16em;
     text-transform:uppercase;color:var(--principal-escura);
-    background:var(--suave);border-radius:999px;padding:6px 13px;margin-bottom:14px;
+    background:var(--suave);border-radius:999px;padding:6px 13px;margin-bottom:16px;
   }
   h1{
     font-family:'Fraunces',Georgia,serif;font-weight:600;
-    font-size:clamp(1.55rem,6.4vw,2.3rem);line-height:1.18;
+    font-size:clamp(1.7rem,7vw,2.5rem);line-height:1.16;
     color:var(--titulo);letter-spacing:-.01em;
   }
   .italico{
     font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;
-    font-size:clamp(1.02rem,4.2vw,1.25rem);line-height:1.35;
-    color:var(--texto);margin-top:9px;
+    font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.35;
+    color:var(--texto);margin-top:10px;
   }
-  .apoio{font-size:.95rem;margin-top:13px;color:var(--texto)}
+  .apoio{font-size:.97rem;margin-top:15px;max-width:520px}
   .btn-hero{
-    display:inline-block;margin-top:18px;background:var(--principal);
+    display:block;margin-top:22px;background:var(--principal);
     color:var(--destaque);font-family:'Inter',sans-serif;font-weight:600;
-    font-size:1rem;border:none;border-radius:10px;padding:15px 30px;
-    cursor:pointer;width:100%;max-width:340px;
+    font-size:1rem;border:none;border-radius:10px;padding:16px 30px;
+    cursor:pointer;width:100%;max-width:340px;text-align:center;
     box-shadow:0 6px 16px rgba(121,178,43,.24);transition:transform .15s,background .15s;
   }
   .btn-hero:hover{background:var(--principal-escura);transform:translateY(-1px)}
   .selos{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:7px 14px;
-    margin-top:14px;font-size:.74rem;color:var(--texto);opacity:.85;
+    display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px 16px;
+    margin-top:16px;font-size:.76rem;color:var(--texto);opacity:.85;
   }
-  .selos span{display:inline-flex;align-items:center;gap:5px}
+  .selos span{display:inline-flex;align-items:center;gap:6px}
   .ponto{width:5px;height:5px;border-radius:50%;background:var(--principal);display:inline-block}
 
-  /* ---------- QUIZ ---------- */
-  .quiz{padding:30px 0 60px}
+  /* ---------- SIMULADOR ---------- */
+  .quiz{padding:44px 0 60px}
+  .intro-quiz{margin-bottom:24px}
+  .intro-quiz h2{margin-bottom:4px}
   .barra-topo{margin-bottom:22px}
   .barra-fundo{height:5px;background:var(--suave);border-radius:99px;overflow:hidden}
   .barra-ativa{height:100%;width:25%;background:var(--principal);border-radius:99px;transition:width .35s ease}
@@ -148,18 +142,15 @@
     padding:13px 14px;font-family:'Inter',sans-serif;font-size:.93rem;color:var(--texto);
     text-align:left;cursor:pointer;transition:all .15s;line-height:1.35;
   }
-  .grelha4 .opcao{text-align:center;padding:13px 4px;font-weight:500}
+  .grelha4 .opcao{padding:13px 6px;font-weight:500}
   .opcao:hover{border-color:var(--principal);background:var(--suave)}
-  .opcao.sel{
-    border-color:var(--principal);background:var(--suave);
-    color:var(--principal-escura);font-weight:600;
-  }
+  .opcao.sel{border-color:var(--principal);background:var(--suave);color:var(--principal-escura);font-weight:600}
   .opcao.sel::after{content:' ✓';font-weight:600}
   .grelha4 .opcao.sel::after{content:''}
   input[type=text],input[type=tel],input[type=email],select{
     width:100%;font-family:'Inter',sans-serif;font-size:1rem;color:var(--titulo);
     background:var(--fundo);border:1.5px solid var(--borda);border-radius:10px;
-    padding:13px 14px;outline:none;transition:border-color .15s;
+    padding:13px 14px;outline:none;transition:border-color .15s;text-align:left;
   }
   input:focus,select:focus{border-color:var(--principal)}
   select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6E6E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
@@ -169,19 +160,16 @@
   .consent{display:flex;gap:11px;align-items:flex-start;font-size:.86rem;line-height:1.45}
   .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--principal);flex:0 0 auto}
   .navegacao{display:flex;gap:10px;margin-top:26px}
-  .btn{
-    font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;border-radius:10px;
-    padding:15px 20px;cursor:pointer;border:none;transition:all .15s;
-  }
+  .btn{font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;border-radius:10px;padding:15px 20px;cursor:pointer;border:none;transition:all .15s}
   .btn-principal{background:var(--principal);color:var(--destaque);flex:1}
   .btn-principal:hover{background:var(--principal-escura)}
   .btn-principal:disabled{opacity:.65;cursor:not-allowed}
   .btn-voltar{background:var(--fundo);color:var(--texto);border:1.5px solid var(--borda);flex:0 0 auto;padding:15px 18px}
   .btn-voltar:hover{border-color:var(--principal);color:var(--principal-escura)}
   .oculto{display:none !important}
-  .rodape{text-align:center;font-size:.75rem;color:var(--texto);opacity:.8;padding:0 0 30px}
+  .rodape{font-size:.75rem;color:var(--texto);opacity:.8;padding:0 0 30px;margin-top:18px}
 
-  /* ---------- BANNER DE CONSENTIMENTO ---------- */
+  /* ---------- BANNER ---------- */
   .banner{
     position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--fundo);
     border-top:1px solid var(--borda);box-shadow:0 -6px 22px rgba(0,0,0,.08);
@@ -198,6 +186,7 @@
   @media (max-width:400px){
     .grelha4{grid-template-columns:repeat(2,1fr)}
     .cartao{padding:18px 14px}
+    .logo img{height:38px}
   }
 </style>
 </head>
@@ -206,16 +195,15 @@
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="wrap">
-    <div class="logo" id="logoHero">
-      <div class="logo-quad" aria-hidden="true">IF</div>
-      <span class="logo-marca">IMO-FEIRA</span>
+    <div class="logo">
+      <img src="data:image/png;base64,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" alt="Vitor Rodrigues, Consultor Imobiliário">
     </div>
 
     <span class="etiqueta">Análise gratuita para quem vai vender</span>
 
     <h1>O que falta para a sua casa vender?</h1>
     <p class="italico">Descubra agora, antes que o mercado decida por si.</p>
-    <p class="apoio">Responda a três minutos de perguntas simples e receba uma estimativa do tempo até à venda, com os pontos que a nossa equipa resolveria consigo.</p>
+    <p class="apoio">Responda a três minutos de perguntas simples e receba uma estimativa do tempo até à venda, com os pontos que o Vitor Rodrigues resolveria consigo.</p>
 
     <button class="btn-hero" type="button" onclick="irParaQuiz()">Quero o meu diagnóstico</button>
 
@@ -227,9 +215,14 @@
   </div>
 </header>
 
-<!-- ================= QUIZ ================= -->
+<!-- ================= SIMULADOR ================= -->
 <main class="quiz" id="quiz">
   <div class="wrap">
+
+    <div class="intro-quiz">
+      <h2>Diagnóstico de venda</h2>
+      <p class="sub-passo">Quatro passos rápidos. No fim recebe o resultado no ecrã.</p>
+    </div>
 
     <div class="barra-topo">
       <p class="passo-txt" id="passoTxt">Passo 1 de 4</p>
@@ -269,7 +262,7 @@
           <label class="rotulo" for="local">Onde fica o imóvel?
             <span class="dica">Concelho e freguesia</span>
           </label>
-          <input type="text" id="local" autocomplete="off" placeholder="Ex.: Santa Maria da Feira, Fiães">
+          <input type="text" id="local" autocomplete="off" placeholder="Ex.: concelho e freguesia do imóvel">
           <p class="msg-erro">Escreva o concelho e a freguesia do imóvel.</p>
         </div>
       </section>
@@ -398,7 +391,7 @@
         <div class="campo" id="c-rgpd" data-chave="rgpd">
           <label class="consent" for="rgpd">
             <input type="checkbox" id="rgpd">
-            <span>Autorizo a IMO-FEIRA a entrar em contacto comigo sobre o meu diagnóstico.</span>
+            <span>Autorizo Vitor Rodrigues a entrar em contacto comigo sobre o meu diagnóstico.</span>
           </label>
           <p class="msg-erro">É necessário autorizar o contacto para receber o diagnóstico.</p>
         </div>
@@ -411,14 +404,14 @@
 
     </div>
 
-    <p class="rodape" style="margin-top:18px">Os seus dados servem apenas para lhe entregar o diagnóstico e para a equipa IMO-FEIRA falar consigo.</p>
+    <p class="rodape">Os seus dados servem apenas para lhe entregar o diagnóstico e para o Vitor Rodrigues falar consigo.</p>
   </div>
 </main>
 
 <!-- ================= BANNER DE CONSENTIMENTO ================= -->
 <div class="banner" id="banner" role="dialog" aria-label="Consentimento de cookies">
   <div class="banner-int">
-    <p>Usamos cookies de publicidade para medir os resultados das nossas campanhas. Pode recusar e continuar a fazer o diagnóstico na mesma.</p>
+    <p>Usamos cookies de publicidade para medir os resultados das campanhas. Pode recusar e continuar a fazer o diagnóstico na mesma.</p>
     <div class="banner-btns">
       <button type="button" class="btn-mini" onclick="responderCookies('recusado')">Recusar</button>
       <button type="button" class="btn-mini aceitar" onclick="responderCookies('aceite')">Aceitar</button>
@@ -436,14 +429,6 @@ var A = { tipo:'', tipologia:'', local:'', docs:[], encargo:'', motivo:'',
 var passo = 1;
 var aEnviar = false;
 var btn = document.getElementById('btnAvancar');
-
-/* logótipo: se LOGO_URL estiver preenchido, entra como imagem */
-(function(){
-  if (LOGO_URL) {
-    document.getElementById('logoHero').innerHTML =
-      '<img src="' + LOGO_URL + '" alt="IMO-FEIRA">';
-  }
-})();
 
 function irParaQuiz(){
   document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
@@ -510,14 +495,8 @@ function alternarTempoMercado(){
 
 ['local','nome','tel','email','motivo','tempoMercado'].forEach(function(id){
   var el = document.getElementById(id);
-  el.addEventListener('input', function(){
-    A[id === 'local' ? 'local' : id] = el.value;
-    limparErro(el.closest('.campo'));
-  });
-  el.addEventListener('change', function(){
-    A[id] = el.value;
-    limparErro(el.closest('.campo'));
-  });
+  el.addEventListener('input', function(){ A[id] = el.value; limparErro(el.closest('.campo')); });
+  el.addEventListener('change', function(){ A[id] = el.value; limparErro(el.closest('.campo')); });
 });
 document.getElementById('rgpd').addEventListener('change', function(e){
   A.rgpd = e.target.checked;
@@ -622,11 +601,11 @@ function diagnosticar(){
 
   /* EIXO 2 · ESTADO E PRONTIDÃO (40%) */
   var estado = 78;
-  if (A.ocupacao === 'Está vazio')    estado += 15;
-  if (A.ocupacao === 'Vivo lá')       estado += 5;
-  if (A.ocupacao === 'Uso ocasional') estado += 5;
+  if (A.ocupacao === 'Está vazio')     estado += 15;
+  if (A.ocupacao === 'Vivo lá')        estado += 5;
+  if (A.ocupacao === 'Uso ocasional')  estado += 5;
   if (A.ocupacao === 'Está arrendado') estado -= 30;
-  if (A.tempoMercado === '3 a 6 meses')    estado -= 12;
+  if (A.tempoMercado === '3 a 6 meses')     estado -= 12;
   if (A.tempoMercado === 'Mais de 6 meses') estado -= 22;
   if (A.urgencia === 'Estou só a explorar a ideia') estado -= 10;
   estado = Math.max(0, Math.min(100, estado));
