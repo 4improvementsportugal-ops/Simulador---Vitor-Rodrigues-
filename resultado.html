@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O seu diagnóstico · IMO-FEIRA</title>
+<meta name="robots" content="noindex, nofollow">
+
+<!-- ========================================================
+  INTEGRACOES: SUBSTITUIR ANTES DE PUBLICAR
+  PIXEL_ID      → ID do Meta Pixel deste cliente
+  WEBHOOK_URL   → URL do webhook GoHighLevel deste cliente
+  CHAVE_UNICA   → chave única deste projeto
+  NOME_ORIGEM   → nome da origem no webhook
+  PREFIXO_PAIS  → 351
+  LOGO_URL      → URL do logótipo IMO-FEIRA (deixar vazio usa a marca em texto)
+======================================================== -->
+<script>
+  var PIXEL_ID            = 'AQUI';
+  var WEBHOOK_URL         = 'AQUI';
+  var NOME_ORIGEM         = 'IMO-FEIRA: Diagnóstico de Venda';
+  var PREFIXO_PAIS        = '351';
+  var CHAVE_UNICA         = 'diag_imo_feira_venda';
+  var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
+  var PIXEL_ATIVO   = PIXEL_ID.indexOf('AQUI') === -1;
+  var WEBHOOK_ATIVO = WEBHOOK_URL.indexOf('AQUI') === -1;
+
+  var MARCA     = 'IMO-FEIRA';
+  var LOGO_URL  = '';
+  var WHATSAPP  = '351963646693';
+  var TELEFONE  = '+351963646693';
+
+  /* ========================================================
+     ORDEM SAGRADA (ERRO 5)
+     1º ler sessionStorage · 2º sem dados volta ao index e o pixel
+     NUNCA existe · 3º só depois PageView, com flag anti duplicado
+  ======================================================== */
+  var DADOS = null;
+  try { DADOS = JSON.parse(sessionStorage.getItem(CHAVE_UNICA) || 'null'); } catch(e){ DADOS = null; }
+  if (!DADOS || !DADOS.D) {
+    window.location.replace('index.html');
+  }
+
+  function carregarPixel() {
+    if (!PIXEL_ATIVO || window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+    t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function temConsentimento() {
+    try { return localStorage.getItem(CHAVE_CONSENTIMENTO) === 'aceite'; }
+    catch(e) { return false; }
+  }
+
+  if (DADOS && DADOS.D && temConsentimento()) {
+    var jaContou = false;
+    try { jaContou = sessionStorage.getItem(CHAVE_UNICA + '_pv') === '1'; } catch(e){}
+    if (!jaContou) {
+      carregarPixel();
+      try { sessionStorage.setItem(CHAVE_UNICA + '_pv', '1'); } catch(e){}
+    }
+  }
+  /* Nunca disparar 'Lead' nesta página. */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --principal:#79B22B;
+    --principal-escura:#5C8A1C;
+    --destaque:#FFFFFF;
+    --fundo:#FFFFFF;
+    --texto:#6E6E6E;
+    --titulo:#3C3C3C;
+    --borda:#E4E7DF;
+    --suave:#F6F8F2;
+    --verde:#1a7a4a;
+    --terracota:#b85c38;
+    --vermelho:#c62828;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--fundo);color:var(--texto);
+    font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:660px;margin:0 auto;padding:0 20px}
+
+  /* ---------- CABEÇALHO ---------- */
+  .topo{background:var(--principal);color:var(--destaque);padding:26px 0 30px;text-align:center}
+  .topo .logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+  .topo .logo img{height:34px;width:auto;display:block}
+  .logo-quad{
+    width:34px;height:34px;border-radius:7px;background:var(--destaque);
+    color:var(--principal-escura);font-family:'Fraunces',Georgia,serif;font-weight:600;
+    font-size:.9rem;display:flex;align-items:center;justify-content:center;
+  }
+  .logo-marca{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.05rem;letter-spacing:.06em;color:var(--destaque)}
+  .kicker{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;opacity:.95}
+  .janela{
+    font-family:'Fraunces',Georgia,serif;font-weight:600;
+    font-size:clamp(2rem,9vw,3rem);line-height:1.1;margin:10px 0 6px;
+  }
+  .nota{font-size:1rem;font-weight:500;opacity:.97;max-width:420px;margin:0 auto}
+  .aviso{font-size:.74rem;opacity:.9;margin-top:14px;line-height:1.45}
+
+  /* ---------- SECÇÕES ---------- */
+  section{padding:30px 0;border-bottom:1px solid var(--borda)}
+  h2{
+    font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.35rem;
+    color:var(--titulo);line-height:1.25;margin-bottom:6px;
+  }
+  .sub{font-size:.9rem;margin-bottom:20px}
+
+  /* eixos */
+  .eixo{margin-bottom:20px}
+  .eixo-topo{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+  .eixo-nome{font-weight:500;color:var(--titulo);font-size:.95rem}
+  .eixo-val{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.15rem}
+  .eixo-fundo{height:9px;background:var(--suave);border-radius:99px;overflow:hidden}
+  .eixo-barra{height:100%;width:0;border-radius:99px;transition:width 1.1s ease}
+  .eixo-txt{font-size:.82rem;margin-top:7px}
+
+  /* checklist */
+  .doc{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--borda)}
+  .doc:last-child{border-bottom:none}
+  .marca{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;font-size:.82rem;font-weight:600;color:var(--destaque);
+  }
+  .marca.ok{background:var(--verde)}
+  .marca.ko{background:var(--terracota)}
+  .doc-nome{font-weight:500;color:var(--titulo);font-size:.95rem}
+  .doc-onde{font-size:.82rem;margin-top:2px}
+  .selo-bloq{
+    display:inline-block;background:#fdeee8;color:var(--terracota);font-size:.66rem;
+    font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    border-radius:5px;padding:3px 7px;margin-top:6px;
+  }
+
+  /* travões */
+  .travao{display:flex;gap:12px;align-items:flex-start;background:#fdf6f3;border-left:3px solid var(--terracota);border-radius:8px;padding:13px 15px;margin-bottom:10px}
+  .num{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--terracota);
+    color:var(--destaque);font-size:.82rem;font-weight:600;display:flex;align-items:center;justify-content:center;
+  }
+  .travao p{font-size:.92rem;color:var(--titulo);line-height:1.45}
+  .caixa-verde{background:#eef7f1;border-left:3px solid var(--verde);border-radius:8px;padding:15px;font-size:.93rem;color:var(--titulo)}
+
+  /* passos */
+  .passo-item{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--borda)}
+  .passo-item:last-child{border-bottom:none}
+  .passo-num{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--suave);
+    color:var(--principal-escura);font-family:'Fraunces',Georgia,serif;font-weight:600;
+    font-size:.85rem;display:flex;align-items:center;justify-content:center;
+  }
+  .passo-titulo{font-weight:600;color:var(--titulo);font-size:.97rem}
+  .passo-txt{font-size:.87rem;margin-top:3px}
+
+  /* CTA */
+  .cta{background:var(--principal);color:var(--destaque);padding:34px 0 38px;text-align:center;border:none}
+  .cta h2{color:var(--destaque);font-size:1.5rem}
+  .cta p{font-size:.95rem;opacity:.97;max-width:430px;margin:8px auto 20px}
+  .btn-cta{
+    display:block;width:100%;max-width:360px;margin:0 auto 11px;text-decoration:none;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;border-radius:10px;
+    padding:15px 20px;transition:transform .15s,opacity .15s;
+  }
+  .btn-cta:hover{transform:translateY(-1px)}
+  .btn-wa{background:var(--destaque);color:var(--principal-escura)}
+  .btn-tel{background:transparent;color:var(--destaque);border:1.5px solid rgba(255,255,255,.8)}
+  .rodape{text-align:center;font-size:.75rem;color:var(--texto);opacity:.8;padding:22px 0 34px;line-height:1.5}
+  :focus-visible{outline:3px solid var(--titulo);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="logo" id="logoTopo">
+      <div class="logo-quad" aria-hidden="true">IF</div>
+      <span class="logo-marca">IMO-FEIRA</span>
+    </div>
+    <p class="kicker" id="kicker">O seu diagnóstico</p>
+    <p class="janela" id="janela">6 a 10 semanas</p>
+    <p class="nota" id="notaTempo"></p>
+    <p class="aviso">Estimativa indicativa. Não substitui uma avaliação presencial.</p>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <div class="wrap">
+      <h2>Os dois eixos do seu diagnóstico</h2>
+      <p class="sub">É a combinação destes dois eixos que determina o tempo até à venda.</p>
+
+      <div class="eixo">
+        <div class="eixo-topo">
+          <span class="eixo-nome">Documentação</span>
+          <span class="eixo-val" id="valDoc">0%</span>
+        </div>
+        <div class="eixo-fundo"><div class="eixo-barra" id="barraDoc"></div></div>
+        <p class="eixo-txt" id="txtDoc"></p>
+      </div>
+
+      <div class="eixo">
+        <div class="eixo-topo">
+          <span class="eixo-nome">Estado e prontidão</span>
+          <span class="eixo-val" id="valEstado">0%</span>
+        </div>
+        <div class="eixo-fundo"><div class="eixo-barra" id="barraEstado"></div></div>
+        <p class="eixo-txt" id="txtEstado"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Checklist de documentos</h2>
+      <p class="sub" id="subDocs"></p>
+      <div id="listaDocs"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>O que está a travar a sua venda</h2>
+      <p class="sub" id="subTravoes"></p>
+      <div id="listaTravoes"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>O que fazer a seguir</h2>
+      <p class="sub">Por esta ordem, a pensar no seu caso concreto.</p>
+      <div id="listaPassos"></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Quer que tratemos disto consigo?</h2>
+      <p id="ctaTexto">A equipa IMO-FEIRA analisa o seu diagnóstico, resolve os pontos em falta e acompanha a venda do princípio ao fim.</p>
+      <a class="btn-cta btn-wa" id="btnWa" href="#" target="_blank" rel="noopener">Falar por WhatsApp</a>
+      <a class="btn-cta btn-tel" id="btnTel" href="#">Ligar agora</a>
+    </div>
+  </section>
+
+  <p class="rodape">IMO-FEIRA · Diagnóstico gratuito de prontidão de venda.<br>Resultado gerado a partir das respostas que nos deu.</p>
+
+</main>
+
+<script>
+(function(){
+  if (!DADOS || !DADOS.D) return;
+
+  var A = DADOS.A, D = DADOS.D;
+  var primeiro = ((A.nome || '').trim().split(/\s+/)[0] || '');
+
+  if (LOGO_URL) {
+    document.getElementById('logoTopo').innerHTML = '<img src="' + LOGO_URL + '" alt="IMO-FEIRA">';
+  }
+
+  /* ---------- cabeçalho ---------- */
+  document.getElementById('kicker').textContent = 'O seu diagnóstico' + (primeiro ? ' · ' + primeiro : '');
+  document.getElementById('janela').textContent = D.tempo;
+  document.getElementById('notaTempo').textContent = D.nota;
+
+  /* ---------- eixos ---------- */
+  function corEixo(v){
+    if (v >= 70) return 'var(--verde)';
+    if (v >= 45) return 'var(--terracota)';
+    return 'var(--vermelho)';
+  }
+  function lerEixo(v, tipo){
+    if (tipo === 'doc') {
+      if (v >= 70) return 'Documentação praticamente reunida. É o cenário que permite anunciar mais depressa.';
+      if (v >= 45) return 'Falta documentação relevante. Convém tratar disso antes de colocar o imóvel a mercado.';
+      return 'A documentação é o principal obstáculo neste momento. Comece por aqui.';
+    }
+    if (v >= 70) return 'O imóvel está em boas condições para receber visitas e propostas.';
+    if (v >= 45) return 'Há condições a acertar antes de receber compradores.';
+    return 'O estado atual e o histórico do imóvel vão pesar bastante no tempo de venda.';
+  }
+  function pintar(idBarra, idVal, idTxt, valor, tipo){
+    var barra = document.getElementById(idBarra);
+    barra.style.background = corEixo(valor);
+    document.getElementById(idVal).textContent = valor + '%';
+    document.getElementById(idVal).style.color = corEixo(valor);
+    document.getElementById(idTxt).textContent = lerEixo(valor, tipo);
+    setTimeout(function(){ barra.style.width = valor + '%'; }, 180);
+  }
+  pintar('barraDoc', 'valDoc', 'txtDoc', D.documentacao, 'doc');
+  pintar('barraEstado', 'valEstado', 'txtEstado', D.estado, 'estado');
+
+  /* ---------- checklist ---------- */
+  var DOCS = [
+    { nome:'Caderneta predial',              onde:'Peça no Portal das Finanças ou num serviço de Finanças.' },
+    { nome:'Certidão permanente do registo', onde:'Peça no Registo Predial ou online, no Predial Online.' },
+    { nome:'Licença de utilização',          onde:'Peça na Câmara Municipal onde fica o imóvel.' },
+    { nome:'Certificado energético',         onde:'Emitido por um perito qualificado, registado na ADENE.' }
+  ];
+  var temDoc = function(n){ return (A.docs || []).indexOf(n) !== -1; };
+  var faltam = D.docsFalta || [];
+
+  document.getElementById('subDocs').textContent =
+    faltam.length ? ('Faltam ' + faltam.length + ' documento' + (faltam.length > 1 ? 's' : '') + '.')
+                  : 'Tem tudo.';
+
+  var html = '';
+  DOCS.forEach(function(d){
+    var ok = temDoc(d.nome);
+    html += '<div class="doc">' +
+              '<span class="marca ' + (ok ? 'ok' : 'ko') + '" aria-hidden="true">' + (ok ? '✓' : '✕') + '</span>' +
+              '<div><p class="doc-nome">' + d.nome + '</p>' +
+              '<p class="doc-onde">' + d.onde + '</p>' +
+              (!ok && d.nome === 'Certificado energético' ? '<span class="selo-bloq">Bloqueia o anúncio</span>' : '') +
+              '</div></div>';
+  });
+  document.getElementById('listaDocs').innerHTML = html;
+
+  /* ---------- travões ---------- */
+  var travoes = D.travoes || [];
+  var alvo = document.getElementById('listaTravoes');
+  if (travoes.length) {
+    document.getElementById('subTravoes').textContent =
+      'Identificámos ' + travoes.length + ' ponto' + (travoes.length > 1 ? 's' : '') + ' que pesa' + (travoes.length > 1 ? 'm' : '') + ' no tempo de venda.';
+    var t = '';
+    travoes.forEach(function(txt, i){
+      t += '<div class="travao"><span class="num" aria-hidden="true">' + (i+1) + '</span><p>' + txt + '</p></div>';
+    });
+    alvo.innerHTML = t;
+  } else {
+    document.getElementById('subTravoes').textContent = 'Boas notícias.';
+    alvo.innerHTML = '<div class="caixa-verde">Não encontrámos travões nas suas respostas. O caminho está livre para avançar com a venda.</div>';
+  }
+
+  /* ---------- próximos passos ---------- */
+  var passos = [];
+  if (!temDoc('Certificado energético')) {
+    passos.push({ t:'Obter o certificado energético',
+                  d:'É obrigatório por lei para publicar o anúncio. Contacte um perito qualificado.' });
+  }
+  var outrosEmFalta = faltam.filter(function(n){ return n !== 'Certificado energético'; });
+  if (outrosEmFalta.length) {
+    passos.push({ t:'Reunir os restantes documentos',
+                  d:'Peça a caderneta predial nas Finanças, a certidão permanente no Registo Predial e a licença de utilização na Câmara.' });
+  }
+  passos.push({ t:'Fazer uma avaliação profissional',
+                d:'O preço é o fator que mais determina o tempo de venda.' });
+  if (A.ocupacao === 'Está arrendado') {
+    passos.push({ t:'Definir estratégia com o inquilino',
+                  d:'O inquilino tem direito de preferência e as visitas têm de ser combinadas.' });
+  }
+  passos.push({ t:'Preparar a casa para as visitas',
+                d:'Home staging: arrumação, pintura e fotografia profissional.' });
+
+  var p = '';
+  passos.forEach(function(item, i){
+    p += '<div class="passo-item"><span class="passo-num" aria-hidden="true">' + (i+1) + '</span>' +
+         '<div><p class="passo-titulo">' + item.t + '</p><p class="passo-txt">' + item.d + '</p></div></div>';
+  });
+  document.getElementById('listaPassos').innerHTML = p;
+
+  /* ---------- CTAs ---------- */
+  var tipologia = (A.tipologia && A.tipo !== 'Terreno') ? (' ' + A.tipologia) : '';
+  var local = (A.local || '').trim();
+  var msg = 'Olá! Acabei de fazer o diagnóstico de venda da IMO-FEIRA. '
+          + 'O resultado indica ' + D.tempo + ' para vender o meu ' + (A.tipo || 'imóvel').toLowerCase() + tipologia
+          + (local ? ' em ' + local : '') + '. '
+          + 'Gostava de falar com a vossa equipa sobre os próximos passos.';
+  document.getElementById('btnWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  document.getElementById('btnTel').href = 'tel:' + TELEFONE;
+})();
+</script>
+</body>
+</html>

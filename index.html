@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMO-FEIRA · Diagnóstico de Venda</title>
+<meta name="description" content="Diagnóstico gratuito de prontidão de venda. Em 3 minutos fica a saber o que falta ao seu imóvel e quanto tempo deve demorar a vender.">
+
+<!-- ========================================================
+  INTEGRACOES: SUBSTITUIR ANTES DE PUBLICAR
+  PIXEL_ID      → ID do Meta Pixel deste cliente
+  WEBHOOK_URL   → URL do webhook GoHighLevel deste cliente
+  CHAVE_UNICA   → chave única deste projeto
+  NOME_ORIGEM   → nome da origem no webhook
+  PREFIXO_PAIS  → 351
+  LOGO_URL      → URL do logótipo IMO-FEIRA (deixar vazio usa a marca em texto)
+======================================================== -->
+<script>
+  var PIXEL_ID            = 'AQUI';
+  var WEBHOOK_URL         = 'AQUI';
+  var NOME_ORIGEM         = 'IMO-FEIRA: Diagnóstico de Venda';
+  var PREFIXO_PAIS        = '351';
+  var CHAVE_UNICA         = 'diag_imo_feira_venda';
+  var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
+  var PIXEL_ATIVO   = PIXEL_ID.indexOf('AQUI') === -1;
+  var WEBHOOK_ATIVO = WEBHOOK_URL.indexOf('AQUI') === -1;
+
+  var MARCA     = 'IMO-FEIRA';
+  var LOGO_URL  = '';
+  var WHATSAPP  = '351963646693';
+  var TELEFONE  = '+351963646693';
+
+  function carregarPixel() {
+    if (!PIXEL_ATIVO || window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+    t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function temConsentimento() {
+    try { return localStorage.getItem(CHAVE_CONSENTIMENTO) === 'aceite'; }
+    catch(e) { return false; }
+  }
+  if (temConsentimento()) carregarPixel();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --principal:#79B22B;
+    --principal-escura:#5C8A1C;
+    --destaque:#FFFFFF;
+    --fundo:#FFFFFF;
+    --texto:#6E6E6E;
+    --titulo:#3C3C3C;
+    --borda:#E4E7DF;
+    --suave:#F6F8F2;
+    --verde:#1a7a4a;
+    --terracota:#b85c38;
+    --erro:#e53935;
+    --erro-fundo:#fff5f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--fundo);
+    color:var(--texto);
+    font-family:'Inter',system-ui,sans-serif;
+    font-weight:400;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:660px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO compacto ---------- */
+  .hero{padding:22px 0 26px;text-align:center;border-bottom:1px solid var(--borda)}
+  .logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+  .logo img{height:34px;width:auto;display:block}
+  .logo-marca{
+    font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.05rem;
+    letter-spacing:.06em;color:var(--principal-escura);
+  }
+  .logo-quad{
+    width:34px;height:34px;border-radius:7px;background:var(--principal);
+    color:var(--destaque);font-family:'Fraunces',Georgia,serif;font-weight:600;
+    font-size:.9rem;display:flex;align-items:center;justify-content:center;
+  }
+  .etiqueta{
+    display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--principal-escura);
+    background:var(--suave);border-radius:999px;padding:6px 13px;margin-bottom:14px;
+  }
+  h1{
+    font-family:'Fraunces',Georgia,serif;font-weight:600;
+    font-size:clamp(1.55rem,6.4vw,2.3rem);line-height:1.18;
+    color:var(--titulo);letter-spacing:-.01em;
+  }
+  .italico{
+    font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;
+    font-size:clamp(1.02rem,4.2vw,1.25rem);line-height:1.35;
+    color:var(--texto);margin-top:9px;
+  }
+  .apoio{font-size:.95rem;margin-top:13px;color:var(--texto)}
+  .btn-hero{
+    display:inline-block;margin-top:18px;background:var(--principal);
+    color:var(--destaque);font-family:'Inter',sans-serif;font-weight:600;
+    font-size:1rem;border:none;border-radius:10px;padding:15px 30px;
+    cursor:pointer;width:100%;max-width:340px;
+    box-shadow:0 6px 16px rgba(121,178,43,.24);transition:transform .15s,background .15s;
+  }
+  .btn-hero:hover{background:var(--principal-escura);transform:translateY(-1px)}
+  .selos{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:7px 14px;
+    margin-top:14px;font-size:.74rem;color:var(--texto);opacity:.85;
+  }
+  .selos span{display:inline-flex;align-items:center;gap:5px}
+  .ponto{width:5px;height:5px;border-radius:50%;background:var(--principal);display:inline-block}
+
+  /* ---------- QUIZ ---------- */
+  .quiz{padding:30px 0 60px}
+  .barra-topo{margin-bottom:22px}
+  .barra-fundo{height:5px;background:var(--suave);border-radius:99px;overflow:hidden}
+  .barra-ativa{height:100%;width:25%;background:var(--principal);border-radius:99px;transition:width .35s ease}
+  .passo-txt{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--principal-escura);margin-bottom:9px}
+  .cartao{background:var(--fundo);border:1px solid var(--borda);border-radius:14px;padding:22px 18px}
+  h2{
+    font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.35rem;
+    color:var(--titulo);line-height:1.25;margin-bottom:4px;
+  }
+  .sub-passo{font-size:.9rem;margin-bottom:20px}
+  .campo{margin-bottom:22px;border-radius:11px;padding:2px;transition:background .2s}
+  .campo.invalido{background:var(--erro-fundo);border:1px solid var(--erro);padding:12px}
+  .rotulo{display:block;font-weight:500;font-size:.95rem;color:var(--titulo);margin-bottom:10px}
+  .dica{font-size:.8rem;font-weight:400;color:var(--texto);opacity:.85;display:block;margin-top:2px}
+  .grelha2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .grelha4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .lista{display:grid;grid-template-columns:1fr;gap:9px}
+  .opcao{
+    background:var(--fundo);border:1.5px solid var(--borda);border-radius:10px;
+    padding:13px 14px;font-family:'Inter',sans-serif;font-size:.93rem;color:var(--texto);
+    text-align:left;cursor:pointer;transition:all .15s;line-height:1.35;
+  }
+  .grelha4 .opcao{text-align:center;padding:13px 4px;font-weight:500}
+  .opcao:hover{border-color:var(--principal);background:var(--suave)}
+  .opcao.sel{
+    border-color:var(--principal);background:var(--suave);
+    color:var(--principal-escura);font-weight:600;
+  }
+  .opcao.sel::after{content:' ✓';font-weight:600}
+  .grelha4 .opcao.sel::after{content:''}
+  input[type=text],input[type=tel],input[type=email],select{
+    width:100%;font-family:'Inter',sans-serif;font-size:1rem;color:var(--titulo);
+    background:var(--fundo);border:1.5px solid var(--borda);border-radius:10px;
+    padding:13px 14px;outline:none;transition:border-color .15s;
+  }
+  input:focus,select:focus{border-color:var(--principal)}
+  select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6E6E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;background-size:18px;padding-right:40px}
+  .msg-erro{display:none;color:var(--erro);font-size:.82rem;margin-top:8px;font-weight:500}
+  .campo.invalido .msg-erro{display:block}
+  .consent{display:flex;gap:11px;align-items:flex-start;font-size:.86rem;line-height:1.45}
+  .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--principal);flex:0 0 auto}
+  .navegacao{display:flex;gap:10px;margin-top:26px}
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;border-radius:10px;
+    padding:15px 20px;cursor:pointer;border:none;transition:all .15s;
+  }
+  .btn-principal{background:var(--principal);color:var(--destaque);flex:1}
+  .btn-principal:hover{background:var(--principal-escura)}
+  .btn-principal:disabled{opacity:.65;cursor:not-allowed}
+  .btn-voltar{background:var(--fundo);color:var(--texto);border:1.5px solid var(--borda);flex:0 0 auto;padding:15px 18px}
+  .btn-voltar:hover{border-color:var(--principal);color:var(--principal-escura)}
+  .oculto{display:none !important}
+  .rodape{text-align:center;font-size:.75rem;color:var(--texto);opacity:.8;padding:0 0 30px}
+
+  /* ---------- BANNER DE CONSENTIMENTO ---------- */
+  .banner{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--fundo);
+    border-top:1px solid var(--borda);box-shadow:0 -6px 22px rgba(0,0,0,.08);
+    padding:15px 18px;display:none;
+  }
+  .banner.visivel{display:block}
+  .banner-int{max-width:660px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .banner p{font-size:.82rem;line-height:1.45;flex:1 1 260px}
+  .banner-btns{display:flex;gap:9px;flex:0 0 auto}
+  .btn-mini{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;border-radius:8px;padding:11px 17px;cursor:pointer;border:1.5px solid var(--borda);background:var(--fundo);color:var(--texto)}
+  .btn-mini.aceitar{background:var(--principal);color:var(--destaque);border-color:var(--principal)}
+  :focus-visible{outline:3px solid var(--principal);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+  @media (max-width:400px){
+    .grelha4{grid-template-columns:repeat(2,1fr)}
+    .cartao{padding:18px 14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="logo" id="logoHero">
+      <div class="logo-quad" aria-hidden="true">IF</div>
+      <span class="logo-marca">IMO-FEIRA</span>
+    </div>
+
+    <span class="etiqueta">Análise gratuita para quem vai vender</span>
+
+    <h1>O que falta para a sua casa vender?</h1>
+    <p class="italico">Descubra agora, antes que o mercado decida por si.</p>
+    <p class="apoio">Responda a três minutos de perguntas simples e receba uma estimativa do tempo até à venda, com os pontos que a nossa equipa resolveria consigo.</p>
+
+    <button class="btn-hero" type="button" onclick="irParaQuiz()">Quero o meu diagnóstico</button>
+
+    <div class="selos" aria-hidden="true">
+      <span><i class="ponto"></i>3 minutos</span>
+      <span><i class="ponto"></i>Sem compromisso</span>
+      <span><i class="ponto"></i>Resultado imediato</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= QUIZ ================= -->
+<main class="quiz" id="quiz">
+  <div class="wrap">
+
+    <div class="barra-topo">
+      <p class="passo-txt" id="passoTxt">Passo 1 de 4</p>
+      <div class="barra-fundo"><div class="barra-ativa" id="barra"></div></div>
+    </div>
+
+    <div class="cartao">
+
+      <!-- ---------- PASSO 1 ---------- -->
+      <section class="passo" id="passo1">
+        <h2>Comecemos pelo imóvel</h2>
+        <p class="sub-passo">Duas ou três respostas rápidas para enquadrar o seu caso.</p>
+
+        <div class="campo" id="c-tipo" data-chave="tipo">
+          <span class="rotulo" id="lbl-tipo">Que tipo de imóvel pretende vender?</span>
+          <div class="grelha2" role="group" aria-labelledby="lbl-tipo" data-grupo="tipo">
+            <button type="button" class="opcao" data-valor="Apartamento">Apartamento</button>
+            <button type="button" class="opcao" data-valor="Moradia">Moradia</button>
+            <button type="button" class="opcao" data-valor="Terreno">Terreno</button>
+            <button type="button" class="opcao" data-valor="Outro">Outro</button>
+          </div>
+          <p class="msg-erro">Escolha o tipo de imóvel para continuar.</p>
+        </div>
+
+        <div class="campo" id="c-tipologia" data-chave="tipologia">
+          <span class="rotulo" id="lbl-tipologia">Qual é a tipologia?</span>
+          <div class="grelha4" role="group" aria-labelledby="lbl-tipologia" data-grupo="tipologia">
+            <button type="button" class="opcao" data-valor="T0/T1">T0/T1</button>
+            <button type="button" class="opcao" data-valor="T2">T2</button>
+            <button type="button" class="opcao" data-valor="T3">T3</button>
+            <button type="button" class="opcao" data-valor="T4+">T4+</button>
+          </div>
+          <p class="msg-erro">Indique a tipologia para continuar.</p>
+        </div>
+
+        <div class="campo" id="c-local" data-chave="local">
+          <label class="rotulo" for="local">Onde fica o imóvel?
+            <span class="dica">Concelho e freguesia</span>
+          </label>
+          <input type="text" id="local" autocomplete="off" placeholder="Ex.: Santa Maria da Feira, Fiães">
+          <p class="msg-erro">Escreva o concelho e a freguesia do imóvel.</p>
+        </div>
+      </section>
+
+      <!-- ---------- PASSO 2 ---------- -->
+      <section class="passo oculto" id="passo2">
+        <h2>O que já tem em mãos</h2>
+        <p class="sub-passo">A documentação é o que mais atrasa uma venda em Portugal.</p>
+
+        <div class="campo" id="c-docs" data-chave="docs">
+          <span class="rotulo" id="lbl-docs">Que documentos já tem?
+            <span class="dica">Selecione todos os que tiver</span>
+          </span>
+          <div class="lista" role="group" aria-labelledby="lbl-docs" data-grupo="docs" data-multi="1">
+            <button type="button" class="opcao" data-valor="Caderneta predial">Caderneta predial</button>
+            <button type="button" class="opcao" data-valor="Certidão permanente do registo">Certidão permanente do registo</button>
+            <button type="button" class="opcao" data-valor="Licença de utilização">Licença de utilização</button>
+            <button type="button" class="opcao" data-valor="Certificado energético">Certificado energético</button>
+            <button type="button" class="opcao" data-valor="Nenhum / não sei" data-exclusiva="1">Nenhum / não sei</button>
+          </div>
+          <p class="msg-erro">Selecione pelo menos uma opção.</p>
+        </div>
+
+        <div class="campo" id="c-encargo" data-chave="encargo">
+          <span class="rotulo" id="lbl-encargo">O imóvel tem algum encargo?</span>
+          <div class="lista" role="group" aria-labelledby="lbl-encargo" data-grupo="encargo">
+            <button type="button" class="opcao" data-valor="Não, está livre">Não, está livre</button>
+            <button type="button" class="opcao" data-valor="Hipoteca / crédito">Hipoteca / crédito</button>
+            <button type="button" class="opcao" data-valor="Penhora / processo">Penhora / processo</button>
+            <button type="button" class="opcao" data-valor="Usufruto">Usufruto</button>
+            <button type="button" class="opcao" data-valor="Não sei">Não sei</button>
+          </div>
+          <p class="msg-erro">Escolha uma opção para continuar.</p>
+        </div>
+      </section>
+
+      <!-- ---------- PASSO 3 ---------- -->
+      <section class="passo oculto" id="passo3">
+        <h2>Queremos perceber a sua situação</h2>
+        <p class="sub-passo">Quanto melhor percebermos o contexto, mais certeira fica a estimativa.</p>
+
+        <div class="campo" id="c-motivo" data-chave="motivo">
+          <label class="rotulo" for="motivo">Por que motivo pretende vender?</label>
+          <select id="motivo">
+            <option value="">Escolha uma opção</option>
+            <option>Vou mudar de casa</option>
+            <option>Recebi uma herança</option>
+            <option>Quero rentabilizar o investimento</option>
+            <option>Mudança de vida</option>
+            <option>Vou emigrar</option>
+            <option>Outro</option>
+          </select>
+          <p class="msg-erro">Escolha o motivo da venda.</p>
+        </div>
+
+        <div class="campo" id="c-urgencia" data-chave="urgencia">
+          <span class="rotulo" id="lbl-urgencia">Com que urgência quer vender?</span>
+          <div class="lista" role="group" aria-labelledby="lbl-urgencia" data-grupo="urgencia">
+            <button type="button" class="opcao" data-valor="O mais rápido possível">O mais rápido possível</button>
+            <button type="button" class="opcao" data-valor="Até 3 meses">Até 3 meses</button>
+            <button type="button" class="opcao" data-valor="3 a 6 meses">3 a 6 meses</button>
+            <button type="button" class="opcao" data-valor="Mais de 6 meses">Mais de 6 meses</button>
+            <button type="button" class="opcao" data-valor="Estou só a explorar a ideia">Estou só a explorar a ideia</button>
+          </div>
+          <p class="msg-erro">Escolha uma opção para continuar.</p>
+        </div>
+
+        <div class="campo" id="c-ocupacao" data-chave="ocupacao">
+          <span class="rotulo" id="lbl-ocupacao">Estado atual do imóvel</span>
+          <div class="lista" role="group" aria-labelledby="lbl-ocupacao" data-grupo="ocupacao">
+            <button type="button" class="opcao" data-valor="Vivo lá">Vivo lá</button>
+            <button type="button" class="opcao" data-valor="Está vazio">Está vazio</button>
+            <button type="button" class="opcao" data-valor="Está arrendado">Está arrendado</button>
+            <button type="button" class="opcao" data-valor="Uso ocasional">Uso ocasional</button>
+          </div>
+          <p class="msg-erro">Escolha uma opção para continuar.</p>
+        </div>
+
+        <div class="campo" id="c-mercado" data-chave="mercado">
+          <span class="rotulo" id="lbl-mercado">Já está à venda?</span>
+          <div class="lista" role="group" aria-labelledby="lbl-mercado" data-grupo="mercado">
+            <button type="button" class="opcao" data-valor="Não, ainda não">Não, ainda não</button>
+            <button type="button" class="opcao" data-valor="Sim, em exclusivo">Sim, em exclusivo</button>
+            <button type="button" class="opcao" data-valor="Sim, sem exclusivo">Sim, sem exclusivo</button>
+            <button type="button" class="opcao" data-valor="Sim, por conta própria">Sim, por conta própria</button>
+          </div>
+          <p class="msg-erro">Escolha uma opção para continuar.</p>
+        </div>
+
+        <div class="campo oculto" id="c-tempoMercado" data-chave="tempoMercado">
+          <label class="rotulo" for="tempoMercado">Há quanto tempo está no mercado?</label>
+          <select id="tempoMercado">
+            <option value="">Escolha uma opção</option>
+            <option>Menos de 1 mês</option>
+            <option>1 a 3 meses</option>
+            <option>3 a 6 meses</option>
+            <option>Mais de 6 meses</option>
+          </select>
+          <p class="msg-erro">Indique há quanto tempo o imóvel está no mercado.</p>
+        </div>
+      </section>
+
+      <!-- ---------- PASSO 4 ---------- -->
+      <section class="passo oculto" id="passo4">
+        <h2>Receber o seu diagnóstico</h2>
+        <p class="sub-passo">O resultado aparece já a seguir, no ecrã.</p>
+
+        <div class="campo" id="c-nome" data-chave="nome">
+          <label class="rotulo" for="nome">Nome completo</label>
+          <input type="text" id="nome" autocomplete="name" placeholder="O seu nome">
+          <p class="msg-erro">Escreva o nome completo.</p>
+        </div>
+
+        <div class="campo" id="c-tel" data-chave="tel">
+          <label class="rotulo" for="tel">Telemóvel</label>
+          <input type="tel" id="tel" autocomplete="tel" inputmode="numeric" placeholder="912 345 678">
+          <p class="msg-erro">Escreva um número de telemóvel válido.</p>
+        </div>
+
+        <div class="campo" id="c-email" data-chave="email">
+          <label class="rotulo" for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" placeholder="nome@email.com">
+          <p class="msg-erro">Escreva um endereço de email válido.</p>
+        </div>
+
+        <div class="campo" id="c-rgpd" data-chave="rgpd">
+          <label class="consent" for="rgpd">
+            <input type="checkbox" id="rgpd">
+            <span>Autorizo a IMO-FEIRA a entrar em contacto comigo sobre o meu diagnóstico.</span>
+          </label>
+          <p class="msg-erro">É necessário autorizar o contacto para receber o diagnóstico.</p>
+        </div>
+      </section>
+
+      <div class="navegacao">
+        <button type="button" class="btn btn-voltar oculto" id="btnVoltar" onclick="voltar()">Voltar</button>
+        <button type="button" class="btn btn-principal" id="btnAvancar" onclick="avancar()">Continuar</button>
+      </div>
+
+    </div>
+
+    <p class="rodape" style="margin-top:18px">Os seus dados servem apenas para lhe entregar o diagnóstico e para a equipa IMO-FEIRA falar consigo.</p>
+  </div>
+</main>
+
+<!-- ================= BANNER DE CONSENTIMENTO ================= -->
+<div class="banner" id="banner" role="dialog" aria-label="Consentimento de cookies">
+  <div class="banner-int">
+    <p>Usamos cookies de publicidade para medir os resultados das nossas campanhas. Pode recusar e continuar a fazer o diagnóstico na mesma.</p>
+    <div class="banner-btns">
+      <button type="button" class="btn-mini" onclick="responderCookies('recusado')">Recusar</button>
+      <button type="button" class="btn-mini aceitar" onclick="responderCookies('aceite')">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ESTADO
+============================================================ */
+var A = { tipo:'', tipologia:'', local:'', docs:[], encargo:'', motivo:'',
+          urgencia:'', ocupacao:'', mercado:'', tempoMercado:'',
+          nome:'', tel:'', email:'', rgpd:false };
+var passo = 1;
+var aEnviar = false;
+var btn = document.getElementById('btnAvancar');
+
+/* logótipo: se LOGO_URL estiver preenchido, entra como imagem */
+(function(){
+  if (LOGO_URL) {
+    document.getElementById('logoHero').innerHTML =
+      '<img src="' + LOGO_URL + '" alt="IMO-FEIRA">';
+  }
+})();
+
+function irParaQuiz(){
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+/* ============================================================
+   SELEÇÃO DE OPÇÕES
+============================================================ */
+document.querySelectorAll('[data-grupo]').forEach(function(grupo){
+  var chave = grupo.getAttribute('data-grupo');
+  var multi = grupo.getAttribute('data-multi') === '1';
+  grupo.querySelectorAll('.opcao').forEach(function(op){
+    op.addEventListener('click', function(){
+      var valor = op.getAttribute('data-valor');
+      if (multi) {
+        var exclusiva = op.getAttribute('data-exclusiva') === '1';
+        if (exclusiva) {
+          grupo.querySelectorAll('.opcao').forEach(function(o){ o.classList.remove('sel'); });
+          op.classList.add('sel');
+          A[chave] = [valor];
+        } else {
+          grupo.querySelectorAll('[data-exclusiva="1"]').forEach(function(o){ o.classList.remove('sel'); });
+          A[chave] = A[chave].filter(function(v){ return v !== 'Nenhum / não sei'; });
+          if (op.classList.contains('sel')) {
+            op.classList.remove('sel');
+            A[chave] = A[chave].filter(function(v){ return v !== valor; });
+          } else {
+            op.classList.add('sel');
+            A[chave].push(valor);
+          }
+        }
+      } else {
+        grupo.querySelectorAll('.opcao').forEach(function(o){ o.classList.remove('sel'); });
+        op.classList.add('sel');
+        A[chave] = valor;
+        if (chave === 'tipo') alternarTipologia();
+        if (chave === 'mercado') alternarTempoMercado();
+      }
+      limparErro(grupo.closest('.campo'));
+    });
+  });
+});
+
+function alternarTipologia(){
+  var campo = document.getElementById('c-tipologia');
+  if (A.tipo === 'Terreno') {
+    campo.classList.add('oculto');
+    A.tipologia = '';
+    campo.querySelectorAll('.opcao').forEach(function(o){ o.classList.remove('sel'); });
+  } else {
+    campo.classList.remove('oculto');
+  }
+}
+function alternarTempoMercado(){
+  var campo = document.getElementById('c-tempoMercado');
+  if (A.mercado.indexOf('Sim') === 0) {
+    campo.classList.remove('oculto');
+  } else {
+    campo.classList.add('oculto');
+    A.tempoMercado = '';
+    document.getElementById('tempoMercado').value = '';
+  }
+}
+
+['local','nome','tel','email','motivo','tempoMercado'].forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener('input', function(){
+    A[id === 'local' ? 'local' : id] = el.value;
+    limparErro(el.closest('.campo'));
+  });
+  el.addEventListener('change', function(){
+    A[id] = el.value;
+    limparErro(el.closest('.campo'));
+  });
+});
+document.getElementById('rgpd').addEventListener('change', function(e){
+  A.rgpd = e.target.checked;
+  limparErro(e.target.closest('.campo'));
+});
+
+/* ============================================================
+   VALIDAÇÃO
+============================================================ */
+function marcarErro(campo){ campo.classList.add('invalido'); }
+function limparErro(campo){ if (campo) campo.classList.remove('invalido'); }
+
+function validarPasso(n){
+  var falhas = [];
+  function testar(idCampo, condicao){
+    var campo = document.getElementById(idCampo);
+    if (campo.classList.contains('oculto')) { limparErro(campo); return; }
+    if (!condicao) { marcarErro(campo); falhas.push(campo); }
+    else limparErro(campo);
+  }
+
+  if (n === 1) {
+    testar('c-tipo', !!A.tipo);
+    testar('c-tipologia', !!A.tipologia);
+    testar('c-local', (A.local || '').trim().length >= 3);
+  }
+  if (n === 2) {
+    testar('c-docs', A.docs.length > 0);
+    testar('c-encargo', !!A.encargo);
+  }
+  if (n === 3) {
+    testar('c-motivo', !!A.motivo);
+    testar('c-urgencia', !!A.urgencia);
+    testar('c-ocupacao', !!A.ocupacao);
+    testar('c-mercado', !!A.mercado);
+    testar('c-tempoMercado', !!A.tempoMercado);
+  }
+  if (n === 4) {
+    var nome = (A.nome || '').trim();
+    var digitos = (A.tel || '').replace(/\D/g, '');
+    var regexEmail = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+    testar('c-nome', nome.length >= 3 && nome.indexOf(' ') > 0);
+    testar('c-tel', digitos.length >= 9);
+    testar('c-email', regexEmail.test((A.email || '').trim()));
+    testar('c-rgpd', A.rgpd === true);
+  }
+
+  if (falhas.length) {
+    falhas[0].scrollIntoView({behavior:'smooth', block:'center'});
+    return false;
+  }
+  return true;
+}
+
+/* ============================================================
+   NAVEGAÇÃO
+============================================================ */
+function mostrarPasso(n, semScroll){
+  for (var i = 1; i <= 4; i++){
+    document.getElementById('passo' + i).classList.toggle('oculto', i !== n);
+  }
+  document.getElementById('passoTxt').textContent = 'Passo ' + n + ' de 4';
+  document.getElementById('barra').style.width = (n * 25) + '%';
+  document.getElementById('btnVoltar').classList.toggle('oculto', n === 1);
+  btn.textContent = (n === 4) ? 'Ver o meu diagnóstico' : 'Continuar';
+  if (!semScroll) document.querySelector('.barra-topo').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function avancar(){
+  if (!validarPasso(passo)) return;
+  if (passo < 4) { passo++; mostrarPasso(passo); }
+  else finalizar();
+}
+function voltar(){
+  if (passo > 1) { passo--; mostrarPasso(passo); }
+}
+
+/* ============================================================
+   MOTOR DE DIAGNÓSTICO (2 eixos)
+============================================================ */
+var DOCUMENTOS = [
+  { nome:'Caderneta predial',              peso:10 },
+  { nome:'Certidão permanente do registo', peso:10 },
+  { nome:'Licença de utilização',          peso:15 },
+  { nome:'Certificado energético',         peso:25 }
+];
+
+function temDoc(nome){ return A.docs.indexOf(nome) !== -1; }
+
+function diagnosticar(){
+  /* EIXO 1 · DOCUMENTAÇÃO (60%) */
+  var documentacao = 100;
+  var emFalta = [];
+  DOCUMENTOS.forEach(function(d){
+    if (!temDoc(d.nome)) { documentacao -= d.peso; emFalta.push(d.nome); }
+  });
+  if (temDoc('Nenhum / não sei')) documentacao -= 5;
+  if (A.encargo === 'Hipoteca / crédito') documentacao -= 5;
+  if (A.encargo === 'Penhora / processo') documentacao -= 30;
+  if (A.encargo === 'Usufruto')           documentacao -= 20;
+  if (A.encargo === 'Não sei')            documentacao -= 10;
+  documentacao = Math.max(0, Math.min(100, documentacao));
+
+  /* EIXO 2 · ESTADO E PRONTIDÃO (40%) */
+  var estado = 78;
+  if (A.ocupacao === 'Está vazio')    estado += 15;
+  if (A.ocupacao === 'Vivo lá')       estado += 5;
+  if (A.ocupacao === 'Uso ocasional') estado += 5;
+  if (A.ocupacao === 'Está arrendado') estado -= 30;
+  if (A.tempoMercado === '3 a 6 meses')    estado -= 12;
+  if (A.tempoMercado === 'Mais de 6 meses') estado -= 22;
+  if (A.urgencia === 'Estou só a explorar a ideia') estado -= 10;
+  estado = Math.max(0, Math.min(100, estado));
+
+  var global = Math.round(documentacao * 0.60 + estado * 0.40);
+
+  var tempo, nota;
+  if (global >= 80)      { tempo = '4 a 8 semanas';   nota = 'A sua casa está pronta a ir a mercado.'; }
+  else if (global >= 65) { tempo = '6 a 10 semanas';  nota = 'Está quase: faltam ajustes pontuais.'; }
+  else if (global >= 50) { tempo = '2 a 4 meses';     nota = 'Há pontos a resolver antes de anunciar.'; }
+  else if (global >= 35) { tempo = '4 a 6 meses';     nota = 'Vários travões vão atrasar a venda.'; }
+  else                   { tempo = 'Mais de 6 meses'; nota = 'Sem intervenção, a venda vai demorar bastante.'; }
+
+  /* TRAVÕES, por gravidade, máximo 3 */
+  var travoes = [];
+  if (!temDoc('Certificado energético'))
+    travoes.push('Falta o certificado energético: é obrigatório por lei para anunciar o imóvel');
+  if (A.encargo === 'Penhora / processo')
+    travoes.push('Penhora sobre o imóvel: tem de ser levantada antes da escritura');
+  if (A.ocupacao === 'Está arrendado')
+    travoes.push('Imóvel arrendado: reduz o número de compradores e afeta o preço');
+  if (A.encargo === 'Usufruto')
+    travoes.push('Usufruto ativo: o usufrutuário tem de consentir na venda');
+  if (A.tempoMercado === 'Mais de 6 meses')
+    travoes.push('Demasiado tempo no mercado: anúncio antigo transmite perceção de problema');
+  if (A.mercado === 'Sim, em exclusivo')
+    travoes.push('Contrato de exclusividade ativo: só pode mudar de agência no fim do contrato');
+  if (emFalta.length >= 3)
+    travoes.push('Faltam ' + emFalta.length + ' documentos: reunir tudo pode levar semanas, comece já');
+
+  return {
+    documentacao: Math.round(documentacao),
+    estado: Math.round(estado),
+    global: global,
+    tempo: tempo,
+    nota: nota,
+    travoes: travoes.slice(0, 3),
+    docsFalta: emFalta
+  };
+}
+
+/* ============================================================
+   ENVIO
+============================================================ */
+function normalizarTel(v){
+  var d = (v || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.indexOf('00') === 0) d = d.slice(2);
+  if (d.length === 9) d = PREFIXO_PAIS + d;
+  return '+' + d;
+}
+
+function enviarWebhook(tel, first, last, D, eventId){
+  var payload = {
+    name: (A.nome || '').trim(),
+    first_name: first,
+    last_name: last,
+    phone: tel,
+    email: (A.email || '').trim(),
+
+    timestamp: new Date().toISOString(),
+    origem: NOME_ORIGEM,
+    pagina_url: window.location.href,
+    event_id: eventId,
+    consentimento_rgpd: A.rgpd ? 'Sim' : 'Não',
+
+    imovel_tipo: A.tipo,
+    imovel_tipologia: A.tipologia || 'Não aplicável',
+    imovel_localizacao: (A.local || '').trim(),
+    documentos_que_tem: A.docs.join(', '),
+    documentos_em_falta: D.docsFalta.length ? D.docsFalta.join(', ') : 'Nenhum',
+    encargos: A.encargo,
+    motivo_venda: A.motivo,
+    prazo_venda: A.urgencia,
+    ocupacao: A.ocupacao,
+    ja_no_mercado: A.mercado,
+    tempo_no_mercado: A.tempoMercado || 'Não aplicável',
+
+    score_documentacao: D.documentacao,
+    score_estado: D.estado,
+    score_global: D.global,
+    tempo_estimado: D.tempo,
+    travoes: D.travoes.length ? D.travoes.join(' | ') : 'Nenhum travão identificado',
+
+    raw: A
+  };
+
+  if (!WEBHOOK_ATIVO) { console.log('[MODO DEMO] Payload do lead:', payload); return; }
+
+  fetch(WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive: true
+  }).catch(function(e){ console.error('Falha no envio do lead:', e); });
+}
+
+function finalizar(){
+  if (aEnviar) return;
+  aEnviar = true;
+  btn.disabled = true;
+  btn.textContent = 'A preparar o seu diagnóstico...';
+
+  var D       = diagnosticar();
+  var tel     = normalizarTel(A.tel);
+  var partes  = (A.nome || '').trim().split(/\s+/);
+  var first   = partes[0] || '', last = partes.slice(1).join(' ') || '';
+  var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+
+  /* 1) guardar PRIMEIRO */
+  try {
+    sessionStorage.setItem(CHAVE_UNICA, JSON.stringify({ A:A, D:D, eventId:eventId, ts:Date.now() }));
+  } catch(e){}
+
+  /* 2) Advanced Matching antes do evento */
+  if (PIXEL_ATIVO && typeof fbq === 'function'){
+    fbq('init', PIXEL_ID, { em:A.email, ph:tel, fn:first, ln:last });
+
+    /* 3) Lead uma única vez. Sem value. Sem currency. */
+    fbq('track', 'Lead', {
+      content_name: NOME_ORIGEM,
+      content_category: MARCA
+    }, { eventID: eventId });
+  }
+
+  /* 4) webhook */
+  enviarWebhook(tel, first, last, D, eventId);
+
+  /* 5) só agora o redirect */
+  var jaFoi = false;
+  var ir = function(){ if (jaFoi) return; jaFoi = true; window.location.href = 'resultado.html'; };
+  setTimeout(ir, 800);
+  setTimeout(ir, 2500);
+}
+
+/* ============================================================
+   BANNER DE COOKIES
+============================================================ */
+(function(){
+  var escolha = null;
+  try { escolha = localStorage.getItem(CHAVE_CONSENTIMENTO); } catch(e){}
+  if (!escolha) document.getElementById('banner').classList.add('visivel');
+})();
+
+function responderCookies(valor){
+  try { localStorage.setItem(CHAVE_CONSENTIMENTO, valor); } catch(e){}
+  document.getElementById('banner').classList.remove('visivel');
+  if (valor === 'aceite') carregarPixel();
+}
+
+mostrarPasso(1, true);
+</script>
+</body>
+</html>
