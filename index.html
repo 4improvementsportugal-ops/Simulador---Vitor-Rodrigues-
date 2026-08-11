@@ -102,16 +102,17 @@
   }
   .apoio{font-size:.97rem;margin-top:15px;max-width:520px}
   .btn-hero{
-    display:block;margin-top:22px;background:var(--principal);
+    display:block;margin-top:26px;background:var(--principal);
     color:var(--destaque);font-family:'Inter',sans-serif;font-weight:600;
-    font-size:1rem;border:none;border-radius:10px;padding:16px 30px;
+    font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;
+    border:none;border-radius:10px;padding:17px 30px;
     cursor:pointer;width:100%;max-width:340px;text-align:center;
     box-shadow:0 6px 16px rgba(121,178,43,.24);transition:transform .15s,background .15s;
   }
   .btn-hero:hover{background:var(--principal-escura);transform:translateY(-1px)}
   .selos{
     display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px 16px;
-    margin-top:16px;font-size:.76rem;color:var(--texto);opacity:.85;
+    margin-top:18px;font-size:.78rem;color:var(--texto);opacity:.9;
   }
   .selos span{display:inline-flex;align-items:center;gap:6px}
   .ponto{width:5px;height:5px;border-radius:50%;background:var(--principal);display:inline-block}
@@ -201,17 +202,15 @@
 
     <span class="etiqueta">Análise gratuita para quem vai vender</span>
 
-    <h1>O que falta para a sua casa vender?</h1>
-    <p class="italico">Descubra agora, antes que o mercado decida por si.</p>
-    <p class="apoio">Responda a três minutos de perguntas simples e receba uma estimativa do tempo até à venda, com os pontos que o Vitor Rodrigues resolveria consigo.</p>
-
-    <button class="btn-hero" type="button" onclick="irParaQuiz()">Quero o meu diagnóstico</button>
+    <h1>A sua casa está preparada para vender?</h1>
 
     <div class="selos" aria-hidden="true">
-      <span><i class="ponto"></i>3 minutos</span>
+      <span><i class="ponto"></i>Descubra agora</span>
       <span><i class="ponto"></i>Sem compromisso</span>
       <span><i class="ponto"></i>Resultado imediato</span>
     </div>
+
+    <button class="btn-hero" type="button" onclick="irParaQuiz()">Quero avaliar a minha casa</button>
   </div>
 </header>
 
